@@ -7,7 +7,7 @@
 
 # java.net.Socket의 동작 방식
 - Clinet와 Server간 연결 상태에 대해 저장되는 객체로, 실제로는 HTTP와 TCP를 연결해주는 문의 일종이다.
-- HTTP 메세지 송신/수신을 개발자의 코드로써 작성하면 Socket 객체를 통해 OS 커널이 실제 TCP 프로토콜의 복잡한 동작을 처리합니다.
+- HTTP 메세지 송신/수신을 개발자의 코드로써 작성하면 Socket 객체를 통해 OS 커널이 실제 TCP 프로토콜의 복잡한 동작을 처리한다.
   - Socket 클래스의 멤버 변수는 다음과 같다.
     ```java
     public class Socket implements java.io.Closeable {
@@ -62,7 +62,7 @@
 - TCP 연결에서는 `파일 디스크립터`를 사용하여 각 연결에 대해 구분을 하게 되는데, 여기서 InputStream과 OutputStream이 해당 파일디스크립터로 등록되어 stream에 read/write 함으로써 메세지 수신/송신이 가능해진다.
 - 때문에 개발자 코드에서 TCP 연결을 끊기 위해서는 해당 Stream을 닫음으로써 제어가 가능하다.
 
-# 그럼 InputStream에 들어온 각 HTTP 요청을 이전 요청과 어떻게 구분하나?
+# 그럼 InputStream에 들어온 각 HTTP 요청을 이전 요청과 어떻게 구분하는가?
 
 > 핵심: TCP InputStream은 데이터가 끊임없이 이어지는 파이프와 같다. 따라서 요청 사이에 특수 문자(EOF 등)를 넣어 물리적으로 구분하는 것이 아니라, 약속된 '구조'와 '길이'를 통해 논리적으로 구분한다.
 
